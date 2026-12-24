@@ -213,10 +213,16 @@
             <button class="chip button-sm" type="button" data-filter="consulta" aria-pressed="false">Para consultar</button>
             <button class="chip button-sm" type="button" data-filter="vendida" aria-pressed="false">Vendidas recentemente</button>
           </div>
-          <span class="caption-2 faint" id="vitrine-count" aria-live="polite"></span>
+          <div class="carousel-controls">
+            <span class="caption-2 faint" id="vitrine-count" aria-live="polite"></span>
+            <div class="carousel-arrows">
+              <button class="carousel-btn is-prev" type="button" data-slide="-1" aria-controls="vitrine-grid" aria-label="Motos anteriores" disabled><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="carousel-btn" type="button" data-slide="1" aria-controls="vitrine-grid" aria-label="Próximas motos"><svg class="icon"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
         </div>
 
-        <div class="grid-cards" id="vitrine-grid" aria-live="polite">
+        <div class="grid-cards" id="vitrine-grid" role="region" aria-label="Carrossel de motos" tabindex="0" data-reveal>
           <!-- skeletons (replaced by main.js) -->
           <div class="card" aria-hidden="true"><div class="card-media skeleton"></div><div class="card-body"><div class="skeleton" style="height:24px;width:60%"></div><div class="skeleton" style="height:16px;width:40%"></div><div class="skeleton" style="height:40px;margin-top:auto"></div></div></div>
           <div class="card" aria-hidden="true"><div class="card-media skeleton"></div><div class="card-body"><div class="skeleton" style="height:24px;width:60%"></div><div class="skeleton" style="height:16px;width:40%"></div><div class="skeleton" style="height:40px;margin-top:auto"></div></div></div>

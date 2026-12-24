@@ -223,7 +223,26 @@ ul { margin: 0; padding: 0; list-style: none; }
 .chip:active { transform: scale(0.98); }
 .chip[aria-pressed="true"] { background: var(--text); color: var(--bg-0); border-color: var(--text); }
 
-.grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-300); }
+.grid-cards {
+  --per-view: 3; --gap: var(--s-300);
+  display: grid; grid-auto-flow: column; gap: var(--gap);
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  padding: var(--s-75) 0; scrollbar-width: none;
+}
+.grid-cards::-webkit-scrollbar { display: none; }
+.grid-cards > .card { scroll-snap-align: start; min-width: 0; }
+.carousel-controls { display: flex; align-items: center; gap: var(--s-200); }
+.carousel-arrows { display: flex; gap: var(--s-75); }
+.carousel-arrows[hidden] { display: none; }
+.carousel-btn {
+  width: 44px; height: 44px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--r-full); background: var(--bg-3); color: var(--text);
+  transition: background-color 300ms var(--ease), opacity 300ms var(--ease);
+}
+.carousel-btn:hover:not(:disabled) { background: var(--bg-5); }
+.carousel-btn:disabled { opacity: 0.35; cursor: default; }
+.carousel-btn.is-prev .icon { transform: rotate(180deg); }
 .card {
   display: flex; flex-direction: column;
   background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-3xl);
@@ -357,7 +376,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .grid-cards { grid-template-columns: repeat(2, 1fr); }
+  .grid-cards { --per-view: 2; }
   .strip { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { gap: var(--s-500); }
   .hero h1 { font-size: 48px; line-height: 48px; }
@@ -378,7 +397,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 560px) {
   .container { padding: 0 var(--s-200); }
-  .grid-cards, .strip { grid-template-columns: 1fr; }
+  .strip { grid-template-columns: 1fr; }
+  /* o próximo card aparece na borda, mostrando que dá para arrastar */
+  .grid-cards {
+    --gap: var(--s-100); grid-auto-columns: 82%;
+    margin: 0 calc(-1 * var(--s-200)); padding-inline: var(--s-200); scroll-padding-inline: var(--s-200);
+  }
+  .carousel-controls { width: 100%; justify-content: space-between; }
   .hero h1 { font-size: 36px; line-height: 40px; }
   .hero-actions .btn { width: 100%; }
   .hero-id img { width: 48px; height: 48px; }

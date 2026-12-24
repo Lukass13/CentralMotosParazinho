@@ -110,10 +110,10 @@ function cardHTML(m) {
   const label = sold ? "Quero uma parecida" : "Negociar esta moto";
   const icon = hasWA ? "#i-wa" : "#i-ig";
   return `
-  <article class="card" data-status="${m.status}" data-reveal>
+  <article class="card" data-status="${m.status}">
     <div class="card-media${sold ? " is-sold" : ""}">
       <img src="assets/img/${m.img}-480.webp" srcset="assets/img/${m.img}-480.webp 480w, assets/img/${m.img}-800.webp 800w"
-           sizes="(max-width: 560px) 92vw, (max-width: 1024px) 46vw, 370px" width="480" height="600"
+           sizes="(max-width: 560px) 80vw, (max-width: 1024px) 46vw, 370px" width="480" height="600"
            loading="lazy" decoding="async" alt="${m.alt}">
       ${badge}
     </div>
@@ -130,7 +130,7 @@ function cardHTML(m) {
 
 function ctaCardHTML() {
   return `
-  <article class="card card-cta" data-status="todas" data-reveal>
+  <article class="card card-cta" data-status="todas">
     <span class="icon-box"><svg class="icon icon-lg"><use href="#i-chat"/></svg></span>
     <h3 class="heading-5">Não achou o modelo que procura?</h3>
     <p class="body-6 muted">Diga qual moto, ano e faixa de valor você tem em mente. A equipe avisa quando chegar uma opção parecida.</p>
@@ -160,8 +160,27 @@ function renderVitrine(filter = "todas") {
     const done = () => img.classList.add("is-loaded");
     img.complete && img.naturalWidth ? done() : img.addEventListener("load", done, { once: true });
   });
-  grid.querySelectorAll("[data-reveal]").forEach((el) => revealObserver ? revealObserver.observe(el) : el.classList.add("is-in"));
+  grid.scrollTo({ left: 0, behavior: "instant" });
+  syncArrows();
 }
+
+/* Carrossel: arrastar no celular, setas ou teclado no computador */
+const arrows = [...document.querySelectorAll("[data-slide]")];
+function syncArrows() {
+  const max = grid.scrollWidth - grid.clientWidth;
+  arrows.forEach((b) => {
+    b.disabled = b.dataset.slide === "-1" ? grid.scrollLeft <= 4 : grid.scrollLeft >= max - 4;
+    b.parentElement.hidden = max <= 4;
+  });
+}
+arrows.forEach((b) => b.addEventListener("click", () => {
+  const card = grid.querySelector(".card");
+  if (!card) return;
+  const step = card.offsetWidth + parseFloat(getComputedStyle(grid).columnGap);
+  grid.scrollBy({ left: Number(b.dataset.slide) * step, behavior: reduceMotion ? "auto" : "smooth" });
+}));
+grid.addEventListener("scroll", syncArrows, { passive: true });
+window.addEventListener("resize", syncArrows, { passive: true });
 
 document.querySelectorAll("[data-filter]").forEach((btn) => {
   btn.addEventListener("click", () => {
