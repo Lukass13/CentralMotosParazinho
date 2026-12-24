@@ -4,10 +4,10 @@
    CONFIGURAÇÃO · edite aqui
    ========================================================= */
 const CONFIG = {
-  // Canal oficial de atendimento: Instagram Direct (decisão da loja).
-  // Opcional no futuro: WhatsApp com DDI + DDD, só números (ex.: "5588999999999").
-  // Se preenchido, todos os botões de contato passam a abrir o WhatsApp com mensagem pronta.
-  whatsapp: "",
+  // Canal oficial de atendimento: WhatsApp, com DDI + DDD, só números.
+  // Todos os botões de contato abrem o WhatsApp com mensagem pronta. Ao trocar o número,
+  // troque também os links wa.me do index.html (usados quando o JavaScript não carrega).
+  whatsapp: "5588981050754",
   instagram: "https://www.instagram.com/centralmotosparazinho/",
   instagramDM: "https://ig.me/m/centralmotosparazinho",
 };

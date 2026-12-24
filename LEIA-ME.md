@@ -6,7 +6,7 @@ Site estático (HTML, CSS e JS puros, sem build). Basta subir a pasta para qualq
 
 | Item | Onde | Situação |
 |---|---|---|
-| Canal de contato | `main.js` → `CONFIG` | **Decidido: Instagram.** Todos os botões de contato abrem o Direct da loja (`ig.me/m/centralmotosparazinho`). Se um dia quiser WhatsApp, basta preencher `CONFIG.whatsapp` (ex.: `5588999999999`) e os botões mudam sozinhos. |
+| Canal de contato | `main.js` → `CONFIG` | **Decidido: WhatsApp (88) 98105-0754.** Todos os botões de contato abrem a conversa com mensagem pronta. Para trocar o número, altere `CONFIG.whatsapp` (`5588981050754`) e os links `wa.me` do `index.html`. |
 | Número 788 do endereço | `index.html` (seção A loja, rodapé e JSON-LD). O botão Como chegar já usa o link oficial do Google Maps da loja | **Confirmar com a loja.** O Instagram mostra só "Rua da Independência, Parazinho, Granja, Ceará". |
 | Domínio | Troque `SEU-DOMINIO.com.br` em `index.html`, `robots.txt` e `sitemap.xml` | Pendente |
 | Logo em alta resolução | `assets/img/logo-150.webp` / `.png`, `favicon-32.png`, `apple-touch-icon.png` | A única versão pública é a foto de perfil, de 150 px. Peça o arquivo original (PNG ou SVG) e substitua. |
