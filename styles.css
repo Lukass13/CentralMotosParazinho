@@ -419,3 +419,147 @@ ul { margin: 0; padding: 0; list-style: none; }
   .card:hover, .pay-card:hover, .btn:hover { transform: none; }
   .mobile-menu a.menu-link, .mobile-menu .btn { transform: none; }
 }
+
+
+/* =========================================================
+   Premium motion layer · Central Motos
+   3D depth, lighting and refined interactions
+   ========================================================= */
+:root {
+  --motion-ease: cubic-bezier(.2,.8,.2,1);
+  --glow-red: rgba(211,18,26,.26);
+}
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 38%, rgba(211,18,26,.11), transparent 38%),
+    radial-gradient(ellipse at 8% 82%, rgba(255,255,255,.035), transparent 34%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(48vw, 620px);
+  aspect-ratio: 1;
+  right: -10%;
+  top: 8%;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.055);
+  box-shadow: 0 0 100px rgba(211,18,26,.07), inset 0 0 80px rgba(211,18,26,.035);
+  pointer-events: none;
+}
+.hero-photo {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  perspective: 1100px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 28px;
+  box-shadow: 0 32px 90px rgba(0,0,0,.48), 0 0 48px var(--glow-red);
+  transition: transform 650ms var(--motion-ease), box-shadow 650ms var(--motion-ease);
+  will-change: transform;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.16), transparent 28%, transparent 68%, rgba(211,18,26,.16));
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.hero-photo img { border-radius: inherit; }
+.hero-tag {
+  transform: translateZ(34px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.42);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(16px);
+}
+.hero-id img { box-shadow: 0 0 0 5px rgba(211,18,26,.09), 0 10px 30px rgba(0,0,0,.3); }
+.hero h1 { text-shadow: 0 8px 40px rgba(0,0,0,.24); }
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 300ms var(--motion-ease), box-shadow 300ms var(--motion-ease), background 300ms ease, border-color 300ms ease;
+}
+.btn-primary { box-shadow: 0 10px 28px rgba(211,18,26,.18); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(211,18,26,.32); }
+.btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -80%;
+  left: -35%;
+  width: 28%;
+  height: 260%;
+  transform: rotate(24deg) translateX(-220%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  transition: transform 700ms var(--motion-ease);
+}
+.btn:hover::after { transform: rotate(24deg) translateX(650%); }
+.card, .pay-card, .step {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 450ms var(--motion-ease), border-color 350ms ease, box-shadow 450ms ease;
+}
+.card {
+  border-color: rgba(255,255,255,.09);
+  box-shadow: 0 12px 34px rgba(0,0,0,.12);
+}
+.card:hover {
+  transform: translateY(-8px) rotateX(1.2deg);
+  border-color: rgba(211,18,26,.42);
+  box-shadow: 0 24px 55px rgba(0,0,0,.28), 0 0 24px rgba(211,18,26,.08);
+}
+.card-media { transform: translateZ(12px); }
+.card-media img { transition: transform 850ms var(--motion-ease), opacity 500ms ease, filter 500ms ease; }
+.card:hover .card-media img { transform: scale(1.065); }
+.pay-card:hover, .step:hover {
+  transform: translateY(-6px) rotateX(1deg);
+  border-color: rgba(211,18,26,.34);
+  box-shadow: 0 20px 50px rgba(0,0,0,.22);
+}
+.icon-box { transition: transform 400ms var(--motion-ease), box-shadow 400ms ease; }
+.pay-card:hover .icon-box, .strip-item:hover .icon-box {
+  transform: translateY(-3px) rotate(-7deg) scale(1.06);
+  box-shadow: 0 10px 28px rgba(211,18,26,.18);
+}
+.loja-photo {
+  transform-style: preserve-3d;
+  box-shadow: 0 28px 70px rgba(0,0,0,.3);
+  transition: transform 650ms var(--motion-ease), box-shadow 650ms ease;
+}
+.loja-photo:hover { transform: perspective(900px) rotateY(-2deg) rotateX(1deg) translateY(-4px); box-shadow: 0 34px 80px rgba(0,0,0,.4); }
+.final-box {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(211,18,26,.17);
+}
+.final-box::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  aspect-ratio: 1;
+  right: 12%;
+  top: -75%;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+[data-reveal] { transition: opacity 700ms var(--motion-ease), transform 700ms var(--motion-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .hero-photo.is-tilting { transition-duration: 120ms; }
+  .card.is-tilting { transition-duration: 100ms; }
+}
+@media (max-width: 860px) {
+  .hero::before { width: 85vw; right: -30%; top: 12%; }
+  .hero-photo { border-radius: 22px; }
+  .final-box::after { right: -15%; opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo, .card, .pay-card, .step, .loja-photo, .btn, .icon-box { transition: none !important; }
+  .hero-photo:hover, .card:hover, .pay-card:hover, .step:hover, .loja-photo:hover, .btn:hover { transform: none !important; }
+  .btn::after { display: none; }
+}
