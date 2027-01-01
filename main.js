@@ -126,7 +126,6 @@ function setupFloat() {
    Init
    ========================================================= */
 document.querySelectorAll("[data-cta]").forEach(wireCTA);
-renderVitrine();
 document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver ? revealObserver.observe(el) : el.classList.add("is-in"));
 setupTagline();
 setupNav();
