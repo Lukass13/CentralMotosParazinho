@@ -287,3 +287,45 @@ setupTagline();
 setupNav();
 setupFloat();
 document.getElementById("ano").textContent = new Date().getFullYear();
+
+
+/* =========================================================
+   Subtle pointer depth · desktop only
+   ========================================================= */
+(function setupDepthMotion() {
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!finePointer || reduce) return;
+
+  const bindTilt = (element, strength = 5) => {
+    if (!element) return;
+    let frame = 0;
+    element.addEventListener("pointermove", (event) => {
+      const rect = element.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        element.classList.add("is-tilting");
+        element.style.transform = `perspective(1000px) rotateX(${-y * strength}deg) rotateY(${x * strength}deg) translateY(-3px)`;
+      });
+    });
+    element.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(frame);
+      element.classList.remove("is-tilting");
+      element.style.transform = "";
+    });
+  };
+
+  bindTilt(document.querySelector(".hero-photo"), 4);
+  const watchCards = () => document.querySelectorAll(".card:not(.card-cta)").forEach((card) => {
+    if (card.dataset.depthBound) return;
+    card.dataset.depthBound = "true";
+    bindTilt(card, 3.5);
+  });
+  watchCards();
+  const grid = document.getElementById("vitrine-grid");
+  if (grid && "MutationObserver" in window) {
+    new MutationObserver(watchCards).observe(grid, { childList: true });
+  }
+})();
